@@ -39,5 +39,7 @@ services:
       # Optional security settings
       - key: FREELLM_API_KEY
         sync: false
+      - key: FREELLM_ADMIN_KEY
+        sync: false
       - key: ALLOWED_ORIGINS
         sync: false
