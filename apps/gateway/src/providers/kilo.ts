@@ -46,13 +46,31 @@ export function isKiloFreeChatModel(entry: CatalogEntry, now: number): boolean {
 }
 
 /**
- * Served until discovery succeeds, best first. `kilo-auto/free` comes
- * first because it is the default model and rotates across the free pool.
- * The rest are the non-stealth `isFree` models from api.kilo.ai on
- * 2026-12-06, minus `scaledown/toolcall:free` (tool calls only). Fields
- * mirror the catalog so the seed goes through the same capability parsing.
+ * Served until discovery succeeds, best first. `reflection/beam-contributor`
+ * first: largest free context on Kilo (1,048,576, live-checked) and the
+ * DEFAULT_MODELS.kilo meta-model pick. The rest are the non-stealth `isFree`
+ * models from api.kilo.ai on 2026-12-06, minus `scaledown/toolcall:free`
+ * (tool calls only). `beam-contributor` fields mirror the live catalog
+ * (fetched 2026-12-08). Fields mirror the catalog so the seed goes through
+ * the same capability parsing.
  */
 export const KILO_SEED_MODELS: readonly CatalogEntry[] = [
+  {
+    id: "reflection/beam-contributor",
+    context_length: 1_048_576,
+    architecture: { input_modalities: ["text"], output_modalities: ["text"] },
+    supported_parameters: [
+      "max_tokens",
+      "temperature",
+      "stop",
+      "tools",
+      "tool_choice",
+      "reasoning",
+      "include_reasoning",
+      "response_format",
+      "structured_outputs",
+    ],
+  },
   {
     id: "kilo-auto/free",
     context_length: 256_000,

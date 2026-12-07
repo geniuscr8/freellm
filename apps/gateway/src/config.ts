@@ -36,10 +36,10 @@ export const DEFAULT_MODELS: Record<string, string> = {
   nim: "nvidia/nemotron-3.5-lightning-30b-a3b",
   cloudflare: "@cf/google/gemma-4-26b-a4b-it",
   nova: "nova-2-pro-v1",
-  openrouter: "nvidia/nemotron-3-ultra-550b-a55b:free",
+  openrouter: "particle-ai/particle-1:free",
   zai: "glm-4.7-flash",
   requesty: "nvidia/nemotron-3.5-lightning-30b-a3b",
-  kilo: "kilo-auto/free",
+  kilo: "reflection/beam-contributor",
   ollama: "gemma4:e4b",
 };
 
